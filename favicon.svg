@@ -1,11 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Schyr favicon">
-  <rect width="64" height="64" rx="14" fill="#0b0f14"/>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#6ee7c8"/>
-      <stop offset="1" stop-color="#8ecfff"/>
-    </linearGradient>
-  </defs>
-  <text x="32" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="800" fill="#06131c">S</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="86 103 328 272" role="img" aria-labelledby="title"><title id="title">Schyr — symbol</title><defs>
+  <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#2646A6"/><stop offset=".57" stop-color="#3E58D3"/><stop offset="1" stop-color="#9A8DFF"/>
+  </linearGradient>
+  <linearGradient id="middle" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#08709B"/><stop offset=".62" stop-color="#00C0DA"/><stop offset="1" stop-color="#28E1E9"/>
+  </linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#B0FBE3"/><stop offset="1" stop-color="#72F6ED"/>
+  </linearGradient>
+  <linearGradient id="flow" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#49F5E9"/><stop offset=".37" stop-color="#3AEFED" stop-opacity=".94"/><stop offset=".63" stop-color="#11D7E8" stop-opacity=".77"/><stop offset="1" stop-color="#17B4E3" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#C1FFF0" stop-opacity=".72"/><stop offset=".38" stop-color="#BCFFF1" stop-opacity=".9"/><stop offset=".69" stop-color="#55F4EC" stop-opacity=".58"/><stop offset="1" stop-color="#24CBE2" stop-opacity="0"/>
+  </linearGradient>
+</defs><g id="schyr-symbol">
+  <!-- Implementation: largest and most translucent. -->
+  <path id="implementation" d="M233 197 Q250 188 267 197 L384 262 Q398 270 398 278 Q398 289 384 297 L267 354 Q250 364 233 354 L116 297 Q102 289 102 278 Q102 270 116 262 Z" fill="url(#base)" fill-opacity=".65"/>
+  <!-- Contracts: intermediate plane. -->
+  <path id="contracts" d="M236 160 Q250 153 264 160 L361 208 Q374 215 374 224 Q374 233 361 240 L266 278 Q250 286 234 278 L139 240 Q126 233 126 224 Q126 215 139 208 Z" fill="url(#middle)" fill-opacity=".82"/>
+  <!-- One symmetric continuous throat, passing through the middle plane. -->
+  <path id="wormhole" d="M181 170 Q202 183 222 199 C236 210 242 220 242 232 C242 258 216 279 187 291 C160 303 135 303 119 298 L233 354 Q250 364 267 354 L381 298 C365 303 340 303 313 291 C284 279 258 258 258 232 C258 220 264 210 278 199 Q298 183 319 170 Z" fill="url(#flow)"/>
+  <path id="wormhole-core" d="M220 185 C240 202 246 218 246 232 C246 276 226 310 191 332 L233 354 Q250 364 267 354 L309 332 C274 310 254 276 254 232 C254 218 260 202 280 185 Z" fill="url(#core)"/>
+  <!-- Intent: fully opaque. -->
+  <path id="intent-edge" d="M236 123 Q250 115 264 123 L319 151 Q328 156 328 165 Q328 173 319 178 L264 201 Q250 207 236 201 L181 178 Q172 173 172 165 Q172 156 181 151 Z" fill="#24E6DF"/>
+  <path id="intent" d="M236 122 Q250 115 264 122 L319 150 Q328 155 328 163 Q328 169 319 174 L264 195 Q250 201 236 195 L181 174 Q172 169 172 163 Q172 155 181 150 Z" fill="url(#top)"/>
+</g></svg>

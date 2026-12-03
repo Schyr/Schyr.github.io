@@ -1,12 +1,13 @@
 :root {
-  --bg: #0b0f14;
-  --bg-soft: #101820;
-  --panel: #121c26;
-  --panel-border: #22303f;
-  --text: #eef4fb;
-  --muted: #a8b8ca;
-  --accent: #6ee7c8;
-  --accent-2: #8ecfff;
+  /* Brand palette from schyr-brand-assets (dark theme) */
+  --bg: #0a0e1a;
+  --bg-soft: #0d1528;
+  --panel: #111a33;
+  --panel-border: #22305a;
+  --text: #f3f7fb;
+  --muted: #b6c9d9;
+  --accent: #28e1e9;
+  --accent-2: #72f6ed;
   --radius: 14px;
   --max: 1080px;
 }
@@ -22,8 +23,8 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(1100px 520px at 18% -8%, rgba(110, 231, 200, 0.16), transparent 60%),
-    radial-gradient(900px 480px at 92% 4%, rgba(142, 207, 255, 0.14), transparent 55%),
+    radial-gradient(1100px 520px at 18% -8%, rgba(40, 225, 233, 0.14), transparent 60%),
+    radial-gradient(900px 480px at 92% 4%, rgba(62, 88, 211, 0.18), transparent 55%),
     var(--bg);
   color: var(--text);
   font-family:
@@ -96,16 +97,21 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #06131c;
-  font-weight: 900;
-  font-size: 1.35rem;
+.brand-mark-img {
+  width: 2.8rem;
+  height: auto;
+  display: block;
+  flex: none;
+}
+
+.hero-logo {
+  margin: 0 0 1.6rem;
+}
+
+.hero-logo img {
+  max-width: min(100%, 360px);
+  height: auto;
+  display: block;
 }
 
 .brand-text {
@@ -137,7 +143,7 @@ a:focus-visible {
 
 .nav-cta {
   color: var(--accent) !important;
-  border: 1px solid rgba(110, 231, 200, 0.45);
+  border: 1px solid rgba(40, 225, 233, 0.45);
   padding: 0.4rem 0.8rem;
   border-radius: 999px;
 }
@@ -203,7 +209,7 @@ h1 {
 .button:hover,
 .button:focus-visible {
   text-decoration: none;
-  border-color: rgba(110, 231, 200, 0.55);
+  border-color: rgba(40, 225, 233, 0.55);
 }
 
 .button.primary {
@@ -319,7 +325,17 @@ code {
 }
 
 .phase.next {
-  border-color: rgba(110, 231, 200, 0.55);
+  border-color: rgba(40, 225, 233, 0.55);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.footer-brand img {
+  flex: none;
 }
 
 .cta-band {
