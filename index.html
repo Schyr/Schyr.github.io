@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schyr — code you review by intent, effects, and contracts</title>
+  <meta
+    name="description"
+    content="Schyr (pronounced sheer) is an open-source language for reviewing intent, effects, and contracts instead of opaque AI diffs."
+  />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Schyr home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">Schyr</span>
+        <span class="brand-pron">pronounced <em>sheer</em></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#how">How it works</a>
+        <a href="#status">Status</a>
+        <a href="https://github.com/Schyr/schyr">Code</a>
+        <a class="nav-cta" href="https://github.com/Schyr/schyr/discussions/categories/naming">Propose a name</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Open-source language · Phase 0 done · Phase 1 next</p>
+      <h1>
+        Review <span class="accent">intent, effects,<br />and contracts</span> —<br />
+        not thousands of lines.
+      </h1>
+      <p class="lede">
+        <strong>Schyr</strong> is pronounced <em>sheer</em> (/ʃɪər/), rhymes with <em>clear</em>.
+        Like sheer fabric, you can see straight through it.
+      </p>
+      <p class="support">
+        AI can rewrite thousands of lines in one change. Schyr makes that change reviewable:
+        every action declares what it <strong>requires</strong>, what it <strong>ensures</strong>,
+        what it <strong>effects</strong>, and how it <strong>fails</strong> — and the compiler checks the body still matches.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/Schyr/schyr">Read the code</a>
+        <a class="button" href="https://github.com/Schyr/rfcs">RFCs</a>
+        <a class="button" href="https://github.com/Schyr/schyr/discussions">Discussions</a>
+      </div>
+      <ul class="chips" aria-label="At a glance">
+        <li>Org <strong>Schyr</strong> · repo <strong>schyr</strong></li>
+        <li>Compiler in Rust → versioned IR</li>
+        <li>First target: Rust</li>
+        <li>Licenses: MPL-2.0 · MIT OR Apache-2.0</li>
+      </ul>
+    </section>
+
+    <section id="why" class="section wrap">
+      <h2>Why Schyr?</h2>
+      <p class="section-intro">
+        English-like syntax doesn't fix review fatigue. The problem is the <strong>size and opacity of behavior change</strong>,
+        not how pretty the syntax looks.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <h3>See behavior, not lines</h3>
+          <p>Review tools compare the IR of two commits and show a short behavior-change summary: added effect, changed contract, new failure mode.</p>
+        </article>
+        <article class="card">
+          <h3>Effects in the signature</h3>
+          <p>Capabilities show up in types and signatures. If a function can write payments, it receives a <code>Payments</code> object — side effects can't hide in a call stack.</p>
+        </article>
+        <article class="card">
+          <h3>Game-engine debugging</h3>
+          <p>Live call graphs, effect timelines, and source maps back to Schyr source — so a failure points at the contract it broke, not at generated code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Source</strong> — types, actions, requires / ensures / effects / fails, modules, tests.</li>
+        <li><strong>Compiler</strong> — parser → checker (types, effects, contracts) → versioned IR.</li>
+        <li><strong>Code generators</strong> — one per target. Rust is the reference target; TypeScript is next, built only with the public SDK.</li>
+        <li><strong>Tools</strong> — behavior <code>diff</code>, debugger, and package manager all read the same IR.</li>
+      </ol>
+      <p class="how-note">
+        Adding a target means writing a build-time code generator that reads the IR and writes source files —
+        it is not a server or a runtime plugin. See the <a href="https://github.com/Schyr/schyr">workspace layout in the repo</a> for <code>compiler/</code>, <code>target-sdk/</code>, <code>targets/rust/</code>, and <code>conformance/</code>.
+      </p>
+    </section>
+
+    <section id="status" class="section wrap">
+      <h2>Status &amp; roadmap</h2>
+      <div class="roadmap">
+        <article class="phase done">
+          <p class="phase-label">Phase 0 · Done</p>
+          <h3>Project setup</h3>
+          <p>GitHub org <code>Schyr</code>, repos <code>schyr</code>, <code>.github</code>, <code>rfcs</code>, licenses, community files, CI green.</p>
+        </article>
+        <article class="phase next">
+          <p class="phase-label">Phase 1 · Next</p>
+          <h3>Pattern prototype</h3>
+          <p>Prove the core claim as a library in an existing language, plus a behavior diff and a review experiment — before any compiler work.</p>
+        </article>
+        <article class="phase">
+          <p class="phase-label">Phase 2</p>
+          <h3>Compiler &amp; Rust target</h3>
+          <p>Syntax, IR v0, Target SDK, and the Rust code generator built only with that SDK.</p>
+        </article>
+        <article class="phase">
+          <p class="phase-label">Phase 3+</p>
+          <h3>Tooling, TypeScript, UI</h3>
+          <p>Diff tool on the IR, package manager, debugger, TypeScript target, then HTML/React targets.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap cta-band">
+      <h2>Help shape it</h2>
+      <p>
+        Schyr is the current name — pronounced <em>sheer</em>. The community can propose a completely new one
+        in the <a href="https://github.com/Schyr/schyr/discussions/categories/naming">Naming discussions</a>.
+        Anything you write or generate with the toolchain belongs to you (MPL-2.0 for the toolchain, MIT OR Apache-2.0 for <code>std/</code>).
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://github.com/Schyr/schyr">GitHub organization</a>
+        <a class="button" href="https://github.com/Schyr/.github/blob/main/CONTRIBUTING.md">Contributing guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>
+        <strong>Schyr</strong> — pronounced <em>sheer</em> (/ʃɪər/), rhymes with <em>clear</em>.
+        Hosted on <a href="https://github.com/Schyr/schyr">GitHub Pages</a> for now.
+      </p>
+      <p class="muted">Compiler in Rust · Output targets are community-built · User code belongs to the user.</p>
+    </div>
+  </footer>
+</body>
+</html>
